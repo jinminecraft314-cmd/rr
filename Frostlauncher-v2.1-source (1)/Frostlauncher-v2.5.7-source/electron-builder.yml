@@ -1,0 +1,42 @@
+appId: com.frostlauncher.app
+productName: Frostlauncher
+copyright: Copyright © 2026 Frostlauncher
+
+directories:
+  output: release
+
+extraMetadata:
+  main: electron/main.cjs
+  version: 2.5.7
+  description: Ultra-lightweight Minecraft launcher
+
+files:
+  - dist/**
+  - "!dist/server.js"
+  - electron/**
+  - public/frost-icon.png
+  - package.json
+
+asar: true
+
+win:
+  icon: public/frost-icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Frostlauncher
+  artifactName: Frostlauncher-Setup-${version}.${ext}
+
+portable:
+  artifactName: Frostlauncher-Portable-${version}.${ext}
